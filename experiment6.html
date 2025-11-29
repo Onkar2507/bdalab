@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Experiment 6</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page page--experiment">
+  <header class="site-header">
+    <div class="site-header__inner site-header__inner--compact">
+      <a href="index.html" class="back-link">&larr; Back to all experiments</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="card">
+      <h1 class="card__title">Experiment 6</h1>
+      <p class="card__description">
+        <pre><code>
+text = """Hadoop MapReduce is a programming model
+MapReduce is used for big data processing
+Word count is the first MapReduce example"""
+with open("input.txt", "w") as f:
+    f.write(text)
+
+
+
+%%writefile mapper.py
+#!/usr/bin/env python3
+import sys
+for line in sys.stdin:
+    words = line.strip().split()
+    for word in words:
+        print(f"{word.lower()}\t1")
+
+
+
+%%writefile reducer.py
+#!/usr/bin/env python3
+import sys
+current_word = None
+current_count = 0
+for line in sys.stdin:
+    word, count = line.strip().split("\t")
+    count = int(count)
+    if current_word == word:
+        current_count += count
+    else:
+        if current_word:
+            print(f"{current_word}\t{current_count}")
+        current_word = word
+        current_count = count
+if current_word:
+    print(f"{current_word}\t{current_count}")
+
+
+
+!cat input.txt | python3 mapper.py | sort | python3 reducer.py
+</code></pre>
+
+</p>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Lab Manual</p>
+  </footer>
+</body>
+</html>

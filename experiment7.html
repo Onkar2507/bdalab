@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Experiment 7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page page--experiment">
+  <header class="site-header">
+    <div class="site-header__inner site-header__inner--compact">
+      <a href="index.html" class="back-link">&larr; Back to all experiments</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="card">
+      <h1 class="card__title">Experiment 7</h1>
+      <p class="card__description"><pre><code>
+!pip install mrjob
+
+
+%%writefile sample.txt
+MapReduce is a programming model
+MapReduce processes large datasets
+Google uses MapReduce
+
+
+%%writefile wordcount.py
+from mrjob.job import MRJob
+class MRWordCount(MRJob):
+    def mapper(self, _, line):
+        # Emit each word with count 1
+        for word in line.split():
+            yield word.lower(), 1
+    def reducer(self, word, counts):
+        # Sum all counts for each word
+        yield word, sum(counts)
+if __name__ == '__main__':
+    MRWordCount.run()
+
+
+
+!python wordcount.py sample.txt
+
+
+
+%%writefile marks.txt
+Ravi 50
+Sneha 40
+Ravi 30
+Sneha 20
+Ravi 10
+
+
+
+%%writefile mapper2.py
+import sys
+for line in sys.stdin:
+    name, marks = line.split()
+    print(name, marks)
+
+
+
+%%writefile reducer2.py
+import sys
+totals = {}
+for line in sys.stdin:
+    name, marks = line.split()
+    totals[name] = totals.get(name, 0) + int(marks)
+for name in totals:
+    print(name, totals[name])
+
+
+
+!cat marks.txt | python mapper2.py | sort | python reducer2.py
+</code></pre>
+</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Lab Manual</p>
+  </footer>
+</body>
+</html>

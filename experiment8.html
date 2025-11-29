@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Experiment 8</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page page--experiment">
+  <header class="site-header">
+    <div class="site-header__inner site-header__inner--compact">
+      <a href="index.html" class="back-link">&larr; Back to all experiments</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="card">
+      <h1 class="card__title">Experiment 8</h1>
+      <p class="card__description"><pre><code>
+!pip install pyspark
+
+
+from pyspark.sql import SparkSession
+from pyspark.ml.clustering import KMeans
+from pyspark.ml.feature import VectorAssembler
+
+
+
+spark = SparkSession.builder.appName("SimpleKMeans").getOrCreate()
+
+
+
+data = [
+    (1, 2.0, 3.0),
+    (2, 10.0, 15.0),
+    (3, 11.0, 14.0),
+    (4, 2.5, 3.5)
+]
+df = spark.createDataFrame(data, ["id", "x", "y"])
+df.show()
+
+
+
+vec = VectorAssembler(inputCols=["x", "y"], outputCol="features")
+final_data = vec.transform(df)
+
+
+
+kmeans = KMeans(k=2)
+model = kmeans.fit(final_data)
+
+
+
+predictions = model.transform(final_data)
+predictions.show()
+
+
+
+print("Cluster Centers:")
+for c in model.clusterCenters():
+    print(c)
+
+
+spark.stop()
+</code></pre>
+</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Lab Manual</p>
+  </footer>
+</body>
+</html>

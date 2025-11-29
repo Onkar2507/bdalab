@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Experiment 5</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page page--experiment">
+  <header class="site-header">
+    <div class="site-header__inner site-header__inner--compact">
+      <a href="index.html" class="back-link">&larr; Back to all experiments</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="card">
+      <h1 class="card__title">Experiment 5</h1>
+      <p class="card__description"><pre><code>
+// Step 1: Use database
+use mydatabase;
+
+// Step 2: Insert sample documents
+db.products.insertMany([
+    {name: "Laptop", price: 800, category: "Electronics", quantity: 50},
+    {name: "Phone", price: 500, category: "Electronics", quantity: 150},
+    {name: "Tablet", price: 300, category: "Electronics", quantity: 100},
+    {name: "Chair", price: 120, category: "Furniture", quantity: 200},
+    {name: "Desk", price: 220, category: "Furniture", quantity: 80}
+]);
+
+// Step 3: COUNT documents
+// Count all documents
+db.products.countDocuments();
+
+// Count with condition
+db.products.countDocuments({category: "Electronics"});
+
+// Step 4: SORT documents
+// Sort price ascending
+db.products.find().sort({price: 1});
+
+// Sort quantity descending
+db.products.find().sort({quantity: -1});
+
+// Step 5: LIMIT and SKIP
+// Limit results to 3
+db.products.find().limit(3);
+
+// Skip first 2
+db.products.find().skip(2);
+
+// Skip + Limit combination
+db.products.find().skip(1).limit(2);
+
+// Step 6: AGGREGATE operations
+// Group by category → total quantity
+db.products.aggregate([
+    {$group: {_id: "$category", totalQuantity: {$sum: "$quantity"}}}
+]);
+
+// Average price by category
+db.products.aggregate([
+    {$group: {_id: "$category", avgPrice: {$avg: "$price"}}}
+]);
+
+// Group → Sort aggregated result by total quantity descending
+db.products.aggregate([
+    {$group: {_id: "$category", totalQuantity: {$sum: "$quantity"}}},
+    {$sort: {totalQuantity: -1}}
+]);
+</code></pre>
+
+
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Lab Manual</p>
+  </footer>
+</body>
+</html>
